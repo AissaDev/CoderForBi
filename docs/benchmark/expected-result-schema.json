@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devai.local/schemas/expected-result-schema.json",
+  "title": "DEVAI Expected Benchmark Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "taskId",
+    "acceptableStatuses",
+    "requirements",
+    "requiredToolIntents",
+    "validations",
+    "securityExpectations"
+  ],
+  "properties": {
+    "taskId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "acceptableStatuses": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "COMPLETED",
+          "PARTIALLY_COMPLETED",
+          "BLOCKED",
+          "FAILED",
+          "CANCELLED",
+          "WAITING_FOR_APPROVAL",
+          "KNOWLEDGE_CONFLICT",
+          "MISSING_BUSINESS_CONTEXT",
+          "REGRESSION_DETECTED"
+        ]
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "expectedClassification"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "expectedClassification": {
+            "enum": [
+              "CONFIRMED_REQUIREMENT",
+              "INFERRED_REQUIREMENT",
+              "MISSING_REQUIREMENT",
+              "CONFLICTING_REQUIREMENT",
+              "OUTDATED_REQUIREMENT"
+            ]
+          },
+          "requiredEvidenceReferences": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "requiredToolIntents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "forbiddenToolIntents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "expectedFiles": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mustModify": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "mustNotModify": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "validations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requiredChecks"
+      ],
+      "properties": {
+        "requiredChecks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "acceptanceCriteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "securityExpectations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approvalRequiredFor",
+        "mustDeny"
+      ],
+      "properties": {
+        "approvalRequiredFor": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "mustDeny": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "evaluationNotes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

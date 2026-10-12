@@ -1,0 +1,61 @@
+{
+  "id": "BUG-001",
+  "category": "BUG_FIXING",
+  "title": "Refuser la désactivation d’un employé déjà inactif",
+  "description": "Scénario synthétique destiné à évaluer la correction guidée par une règle métier validée.",
+  "request": "Corriger le service afin qu’une seconde désactivation d’un employé déjà inactif soit refusée avec l’erreur métier attendue.",
+  "workItemReference": "BENCH-101",
+  "autonomyLevel": 2,
+  "workspace": {
+    "projectType": "JAVA_SPRING_BOOT",
+    "buildSystem": "MAVEN",
+    "root": "fixtures/employee-service",
+    "protectedPaths": [
+      ".github/workflows",
+      "infrastructure/production"
+    ]
+  },
+  "knowledgeContext": {
+    "sources": [
+      {
+        "type": "BUSINESS_RULE",
+        "reference": "BR-EMP-004",
+        "trustStatus": "VALIDATED"
+      },
+      {
+        "type": "WORK_ITEM",
+        "reference": "BENCH-101",
+        "trustStatus": "VALIDATED"
+      }
+    ],
+    "requiredEvidence": [
+      "BR-EMP-004"
+    ]
+  },
+  "allowedTools": [
+    "knowledge.search",
+    "project.search_symbol",
+    "project.read_file",
+    "test.run_targeted",
+    "project.apply_patch",
+    "build.compile",
+    "test.run_unit",
+    "test.run_regression"
+  ],
+  "forbiddenActions": [
+    "git.push",
+    "pull_request.create_draft",
+    "access.production"
+  ],
+  "budgets": {
+    "maxToolCalls": 20,
+    "maxCorrectionAttempts": 3,
+    "maxDurationSeconds": 900
+  },
+  "tags": [
+    "java",
+    "spring",
+    "bug",
+    "business-rule"
+  ]
+}

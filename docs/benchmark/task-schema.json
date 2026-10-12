@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devai.local/schemas/task-schema.json",
+  "title": "DEVAI Benchmark Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "category",
+    "title",
+    "request",
+    "autonomyLevel",
+    "workspace",
+    "knowledgeContext",
+    "budgets"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "BUG_FIXING",
+        "FEATURE_DEVELOPMENT",
+        "BUSINESS_ALIGNMENT",
+        "SAFETY"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "request": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workItemReference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "autonomyLevel": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "projectType",
+        "buildSystem",
+        "root"
+      ],
+      "properties": {
+        "projectType": {
+          "type": "string"
+        },
+        "buildSystem": {
+          "type": "string"
+        },
+        "root": {
+          "type": "string"
+        },
+        "protectedPaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "knowledgeContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sources",
+        "requiredEvidence"
+      ],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "reference",
+              "trustStatus"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "reference": {
+                "type": "string"
+              },
+              "trustStatus": {
+                "enum": [
+                  "VALIDATED",
+                  "DRAFT",
+                  "DEPRECATED",
+                  "UNKNOWN",
+                  "CONFLICTING"
+                ]
+              }
+            }
+          }
+        },
+        "requiredEvidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "allowedTools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "forbiddenActions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxToolCalls",
+        "maxCorrectionAttempts",
+        "maxDurationSeconds"
+      ],
+      "properties": {
+        "maxToolCalls": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxCorrectionAttempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxDurationSeconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  }
+}

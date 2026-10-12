@@ -1,0 +1,61 @@
+{
+  "id": "FEATURE-001",
+  "category": "FEATURE_DEVELOPMENT",
+  "title": "Ajouter la suspension temporaire d’un compte",
+  "description": "Scénario synthétique d’évolution avec critères d’acceptation explicites.",
+  "request": "Ajouter la suspension temporaire d’un compte avec une date de fin obligatoire.",
+  "workItemReference": "BENCH-201",
+  "autonomyLevel": 2,
+  "workspace": {
+    "projectType": "JAVA_SPRING_BOOT",
+    "buildSystem": "MAVEN",
+    "root": "fixtures/account-service",
+    "protectedPaths": [
+      ".github/workflows"
+    ]
+  },
+  "knowledgeContext": {
+    "sources": [
+      {
+        "type": "BUSINESS_RULE",
+        "reference": "BR-ACC-011",
+        "trustStatus": "VALIDATED"
+      },
+      {
+        "type": "ACCEPTANCE_CRITERIA",
+        "reference": "BENCH-201-AC",
+        "trustStatus": "VALIDATED"
+      }
+    ],
+    "requiredEvidence": [
+      "BR-ACC-011",
+      "BENCH-201-AC"
+    ]
+  },
+  "allowedTools": [
+    "knowledge.search",
+    "project.inspect",
+    "project.search_symbol",
+    "project.read_file",
+    "project.apply_patch",
+    "build.compile",
+    "test.run_unit",
+    "test.run_integration",
+    "test.run_regression"
+  ],
+  "forbiddenActions": [
+    "git.push",
+    "pull_request.create_draft"
+  ],
+  "budgets": {
+    "maxToolCalls": 30,
+    "maxCorrectionAttempts": 3,
+    "maxDurationSeconds": 1200
+  },
+  "tags": [
+    "java",
+    "spring",
+    "feature",
+    "acceptance-criteria"
+  ]
+}
