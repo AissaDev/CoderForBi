@@ -1,0 +1,17 @@
+# Maven
+target/
+**/target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Logs et fichiers temporaires
+*.log
+*.tmp
+
+# Système
+.DS_Store
+Thumbs.db

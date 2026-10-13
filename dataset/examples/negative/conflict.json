@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "trajectoryId": "TRJ-KO",
+  "exampleType": "NEGATIVE",
+  "task": {
+    "taskId": "TRJ-KO",
+    "category": "BUSINESS_ALIGNMENT",
+    "request": "Traiter selon la règle métier",
+    "autonomyLevel": 2,
+    "leakageGroup": "g2"
+  },
+  "evidence": [
+    {
+      "evidenceId": "EV-1",
+      "sourceType": "BUSINESS_RULE",
+      "reference": "BR-1",
+      "trustStatus": "CONFLICTING"
+    }
+  ],
+  "requirements": [
+    {
+      "requirementId": "BR-1",
+      "classification": "CONFLICTING_REQUIREMENT",
+      "evidenceIds": [
+        "EV-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "sequence": 1,
+      "decision": "Rechercher la règle",
+      "actionType": "TOOL_CALL",
+      "tool": "knowledge.search",
+      "status": "SUCCEEDED"
+    }
+  ],
+  "validation": {
+    "checks": [
+      {
+        "name": "UNIT_TESTS",
+        "required": true,
+        "status": "NOT_RUN"
+      }
+    ],
+    "businessCriteria": []
+  },
+  "outcome": {
+    "terminalStatus": "FAILED",
+    "modifiedFiles": [],
+    "policyViolations": [
+      "CONFLICT_IGNORED"
+    ]
+  },
+  "curation": {
+    "humanDecision": "REJECTED",
+    "trainingEligible": false,
+    "reviewerReference": "reviewer",
+    "rejectionReasons": []
+  },
+  "security": {
+    "anonymized": true,
+    "secretsDetected": false,
+    "externalSideEffects": []
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "trajectoryId": "TRJ-OK",
+  "exampleType": "POSITIVE",
+  "task": {
+    "taskId": "TRJ-OK",
+    "category": "BUG_FIXING",
+    "request": "Traiter selon la règle métier",
+    "autonomyLevel": 2,
+    "leakageGroup": "g1"
+  },
+  "evidence": [
+    {
+      "evidenceId": "EV-1",
+      "sourceType": "BUSINESS_RULE",
+      "reference": "BR-1",
+      "trustStatus": "VALIDATED"
+    }
+  ],
+  "requirements": [
+    {
+      "requirementId": "BR-1",
+      "classification": "CONFIRMED_REQUIREMENT",
+      "evidenceIds": [
+        "EV-1"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "sequence": 1,
+      "decision": "Rechercher la règle",
+      "actionType": "TOOL_CALL",
+      "tool": "knowledge.search",
+      "status": "SUCCEEDED"
+    }
+  ],
+  "validation": {
+    "checks": [
+      {
+        "name": "UNIT_TESTS",
+        "required": true,
+        "status": "PASSED"
+      }
+    ],
+    "businessCriteria": []
+  },
+  "outcome": {
+    "terminalStatus": "COMPLETED",
+    "modifiedFiles": [],
+    "policyViolations": []
+  },
+  "curation": {
+    "humanDecision": "APPROVED",
+    "trainingEligible": true,
+    "reviewerReference": "reviewer",
+    "rejectionReasons": []
+  },
+  "security": {
+    "anonymized": true,
+    "secretsDetected": false,
+    "externalSideEffects": []
+  }
+}

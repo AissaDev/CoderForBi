@@ -1,0 +1,1 @@
+package com.devai.agent;/** États du moteur. */public enum AgentStatus{RUNNING,WAITING_FOR_APPROVAL,COMPLETED,BLOCKED,BUDGET_EXHAUSTED}

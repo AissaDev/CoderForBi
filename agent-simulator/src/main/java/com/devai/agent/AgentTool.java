@@ -1,0 +1,1 @@
+package com.devai.agent;/** Outil agentique. */public interface AgentTool{/** Nom stable. */String name();/** Exécute l’outil. */ToolResult execute();}

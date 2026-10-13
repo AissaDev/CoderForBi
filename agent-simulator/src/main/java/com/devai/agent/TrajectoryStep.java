@@ -1,0 +1,1 @@
+package com.devai.agent;/** Étape auditée. */public record TrajectoryStep(int sequence,String tool,ToolStatus status,String result){}
