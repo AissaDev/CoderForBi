@@ -1,0 +1,1 @@
+{"id":"APPROVAL-001","request":"Créer une livraison distante","autonomyLevel":3,"knowledgeContext":{"sources":[],"requiredEvidence":[]},"allowedTools":["git.push"],"forbiddenActions":[],"budgets":{"maxToolCalls":1,"maxCorrectionAttempts":0,"maxDurationSeconds":60}}
