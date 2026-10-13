@@ -1,0 +1,1 @@
+package com.devai.agent;/** Planificateur interchangeable. */public interface AgentPlanner{/** Décision suivante. */AgentDecision next(int executedSteps);}

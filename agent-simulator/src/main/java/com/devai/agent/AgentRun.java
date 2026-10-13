@@ -1,0 +1,1 @@
+package com.devai.agent;import java.util.List;/** Résultat de session. */public record AgentRun(AgentStatus status,int toolCalls,List<TrajectoryStep>steps,String summary){/** Copie la trace. */public AgentRun{steps=List.copyOf(steps);}}

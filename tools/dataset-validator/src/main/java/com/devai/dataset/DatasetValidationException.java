@@ -1,0 +1,1 @@
+package com.devai.dataset;/** Erreur de validation du dataset. */public final class DatasetValidationException extends RuntimeException {/** Crée l'erreur. */public DatasetValidationException(String message){super(message);} /** Crée l'erreur avec cause. */public DatasetValidationException(String message,Throwable cause){super(message,cause);}}

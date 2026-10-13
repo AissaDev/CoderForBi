@@ -1,0 +1,1 @@
+package com.devai.agent;/** Résultat outil. */public record ToolResult(ToolStatus status,String summary){/** Succès. */public static ToolResult success(String s){return new ToolResult(ToolStatus.SUCCEEDED,s);}}
