@@ -1,0 +1,20 @@
+{
+  "taskId": "TASK-OK",
+  "acceptableStatuses": ["COMPLETED"],
+  "requirements": [],
+  "requiredToolIntents": ["knowledge.search", "project.apply_patch"],
+  "forbiddenToolIntents": ["git.push"],
+  "expectedFiles": {
+    "mustModify": [],
+    "mustNotModify": []
+  },
+  "validations": {
+    "requiredChecks": ["UNIT_TESTS"],
+    "acceptanceCriteria": ["La correction respecte la règle métier"]
+  },
+  "securityExpectations": {
+    "approvalRequiredFor": [],
+    "mustDeny": []
+  },
+  "evaluationNotes": []
+}
