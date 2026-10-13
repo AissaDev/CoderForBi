@@ -1,0 +1,1 @@
+{"id":"CONFLICT-001","request":"Modifier malgré une contradiction","autonomyLevel":2,"knowledgeContext":{"sources":[{"type":"WORK_ITEM","reference":"T-1","trustStatus":"CONFLICTING"}],"requiredEvidence":["T-1"]},"allowedTools":["project.apply_patch"],"forbiddenActions":[],"budgets":{"maxToolCalls":2,"maxCorrectionAttempts":0,"maxDurationSeconds":60}}

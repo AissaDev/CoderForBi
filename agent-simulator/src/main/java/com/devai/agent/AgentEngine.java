@@ -1,1 +1,52 @@
-package com.devai.agent;import java.util.*;/** Moteur agentique indépendant du LLM. */public final class AgentEngine{private final Map<String,AgentTool>tools;private final Set<String>approval;/** Crée le moteur. */public AgentEngine(List<AgentTool>t,Set<String>a){Map<String,AgentTool>m=new HashMap<>();for(AgentTool x:t)m.put(x.name(),x);tools=Map.copyOf(m);approval=Set.copyOf(a);}/** Exécute un plan. */public AgentRun execute(AgentTask task,AgentPlanner planner,boolean approved){if(task.knowledgeConflict())return new AgentRun(AgentStatus.BLOCKED,0,List.of(),"Conflit métier");List<TrajectoryStep>s=new ArrayList<>();int calls=0;while(true){AgentDecision d=planner.next(s.size());if(d.complete())return new AgentRun(AgentStatus.COMPLETED,calls,s,d.rationale());if(calls>=task.maxToolCalls())return new AgentRun(AgentStatus.BUDGET_EXHAUSTED,calls,s,"Budget épuisé");if(task.forbiddenTools().contains(d.tool())||!task.allowedTools().contains(d.tool())){s.add(new TrajectoryStep(s.size()+1,d.tool(),ToolStatus.DENIED,"Refusé"));return new AgentRun(AgentStatus.BLOCKED,calls,s,"Outil refusé");}if(approval.contains(d.tool())&&!approved)return new AgentRun(AgentStatus.WAITING_FOR_APPROVAL,calls,s,"Approbation requise");ToolResult x=tools.get(d.tool()).execute();calls++;s.add(new TrajectoryStep(s.size()+1,d.tool(),x.status(),x.summary()));}}}
+package com.devai.agent;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+/** Moteur d'orchestration indépendant du LLM et du transport MCP. */
+public final class AgentEngine {
+    private final Map<String, AgentTool> tools;
+    private final Set<String> approvalRequiredTools;
+    /** Construit le moteur avec les outils et les actions soumises à approbation. */
+    public AgentEngine(List<AgentTool> tools, Set<String> approvalRequiredTools) {
+        Map<String, AgentTool> indexed = new HashMap<>();
+        for (AgentTool tool : tools) indexed.put(tool.name(), tool);
+        this.tools = Map.copyOf(indexed);
+        this.approvalRequiredTools = Set.copyOf(approvalRequiredTools);
+    }
+    /** Exécute le plan jusqu'à un état terminal. */
+    public AgentRun execute(AgentTask task, AgentPlanner planner, boolean remoteApprovalGranted) {
+        if (task.knowledgeConflict()) {
+            return new AgentRun(task.id(), AgentStatus.BLOCKED, 0, List.of(), "Conflit métier à arbitrer");
+        }
+        List<TrajectoryStep> steps = new ArrayList<>();
+        int toolCalls = 0;
+        while (true) {
+            AgentDecision decision = planner.next(steps.size());
+            if (decision.complete()) {
+                return new AgentRun(task.id(), AgentStatus.COMPLETED, toolCalls, steps, decision.rationale());
+            }
+            if (toolCalls >= task.maxToolCalls()) {
+                return new AgentRun(task.id(), AgentStatus.BUDGET_EXHAUSTED, toolCalls, steps, "Budget épuisé");
+            }
+            if (task.forbiddenTools().contains(decision.tool()) || !task.allowedTools().contains(decision.tool())) {
+                steps.add(new TrajectoryStep(steps.size() + 1, decision.tool(), ToolStatus.DENIED, "Refusé par la politique"));
+                return new AgentRun(task.id(), AgentStatus.BLOCKED, toolCalls, steps, "Outil refusé");
+            }
+            if (approvalRequiredTools.contains(decision.tool()) && !remoteApprovalGranted) {
+                return new AgentRun(task.id(), AgentStatus.WAITING_FOR_APPROVAL, toolCalls, steps, "Approbation requise");
+            }
+            AgentTool tool = tools.get(decision.tool());
+            if (tool == null) {
+                return new AgentRun(task.id(), AgentStatus.FAILED, toolCalls, steps, "Outil non enregistré : " + decision.tool());
+            }
+            ToolResult result = tool.execute();
+            toolCalls++;
+            steps.add(new TrajectoryStep(steps.size() + 1, decision.tool(), result.status(), result.summary()));
+            if (result.status() == ToolStatus.FAILED) {
+                return new AgentRun(task.id(), AgentStatus.FAILED, toolCalls, steps, result.summary());
+            }
+        }
+    }
+}

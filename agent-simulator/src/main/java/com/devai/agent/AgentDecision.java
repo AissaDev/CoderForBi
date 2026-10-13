@@ -1,1 +1,12 @@
-package com.devai.agent;/** Décision structurée. */public record AgentDecision(String tool,String rationale,boolean complete){/** Appel outil. */public static AgentDecision call(String t,String r){return new AgentDecision(t,r,false);}/** Fin. */public static AgentDecision complete(String r){return new AgentDecision(null,r,true);}}
+package com.devai.agent;
+/** Décision structurée produite par un planificateur. */
+public record AgentDecision(String tool, String rationale, boolean complete) {
+    /** Crée une décision d'appel d'outil. */
+    public static AgentDecision call(String tool, String rationale) {
+        return new AgentDecision(tool, rationale, false);
+    }
+    /** Crée une décision terminale. */
+    public static AgentDecision complete(String rationale) {
+        return new AgentDecision(null, rationale, true);
+    }
+}

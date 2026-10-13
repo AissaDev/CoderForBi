@@ -1,1 +1,6 @@
-package com.devai.agent;/** Outil simulé. */public record SimulatedTool(String name,ToolResult result)implements AgentTool{/** {@inheritDoc} */public ToolResult execute(){return result;}}
+package com.devai.agent;
+/** Outil simulé retournant un résultat prédéfini. */
+public record SimulatedTool(String name, ToolResult result) implements AgentTool {
+    /** {@inheritDoc} */
+    @Override public ToolResult execute() { return result; }
+}

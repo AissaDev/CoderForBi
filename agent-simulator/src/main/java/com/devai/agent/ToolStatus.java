@@ -1,1 +1,3 @@
-package com.devai.agent;/** États des outils. */public enum ToolStatus{SUCCEEDED,DENIED}
+package com.devai.agent;
+/** États possibles d'un appel d'outil. */
+public enum ToolStatus { SUCCEEDED, FAILED, DENIED }
