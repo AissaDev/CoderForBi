@@ -1,52 +1,198 @@
 package com.devai.agent;
+
+import com.devai.agent.evidence.BusinessCriterionEvidence;
+import com.devai.agent.evidence.TechnicalValidationEvidence;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-/** Moteur d'orchestration indépendant du LLM et du transport MCP. */
+
+/**
+ * Moteur d'orchestration indépendant du fournisseur LLM et du transport MCP.
+ *
+ * <p>Le moteur transmet l'état courant au planificateur, applique les politiques
+ * déterministes, exécute uniquement les outils autorisés et agrège les preuves
+ * techniques et métier produites par les outils.</p>
+ */
 public final class AgentEngine {
+
     private final Map<String, AgentTool> tools;
     private final Set<String> approvalRequiredTools;
-    /** Construit le moteur avec les outils et les actions soumises à approbation. */
-    public AgentEngine(List<AgentTool> tools, Set<String> approvalRequiredTools) {
-        Map<String, AgentTool> indexed = new HashMap<>();
-        for (AgentTool tool : tools) indexed.put(tool.name(), tool);
-        this.tools = Map.copyOf(indexed);
+
+    /**
+     * Construit le moteur avec les outils disponibles et les actions soumises
+     * à approbation.
+     *
+     * @param tools outils disponibles
+     * @param approvalRequiredTools outils exigeant une approbation explicite
+     */
+    public AgentEngine(
+            List<AgentTool> tools,
+            Set<String> approvalRequiredTools
+    ) {
+        Map<String, AgentTool> indexedTools = new HashMap<>();
+        for (AgentTool tool : tools) {
+            indexedTools.put(tool.name(), tool);
+        }
+        this.tools = Map.copyOf(indexedTools);
         this.approvalRequiredTools = Set.copyOf(approvalRequiredTools);
     }
-    /** Exécute le plan jusqu'à un état terminal. */
-    public AgentRun execute(AgentTask task, AgentPlanner planner, boolean remoteApprovalGranted) {
-        if (task.knowledgeConflict()) {
-            return new AgentRun(task.id(), AgentStatus.BLOCKED, 0, List.of(), "Conflit métier à arbitrer");
-        }
+
+    /**
+     * Exécute la tâche jusqu'à un état terminal ou une demande d'approbation.
+     *
+     * @param task tâche à exécuter
+     * @param planner planificateur de décisions, scripté ou piloté par un LLM
+     * @param remoteApprovalGranted indique si les actions distantes sont approuvées
+     * @return résultat complet de la session avec sa trajectoire et ses preuves
+     */
+    public AgentRun execute(
+            AgentTask task,
+            AgentPlanner planner,
+            boolean remoteApprovalGranted
+    ) {
         List<TrajectoryStep> steps = new ArrayList<>();
+        List<TechnicalValidationEvidence> technicalValidations = new ArrayList<>();
+        List<BusinessCriterionEvidence> businessCriteria = new ArrayList<>();
         int toolCalls = 0;
+
+        if (task.knowledgeConflict()) {
+            return buildRun(
+                    task,
+                    AgentStatus.BLOCKED,
+                    toolCalls,
+                    steps,
+                    technicalValidations,
+                    businessCriteria,
+                    "Conflit métier à arbitrer"
+            );
+        }
+
         while (true) {
-            AgentDecision decision = planner.next(steps.size());
+            AgentRun currentRun = buildRun(
+                    task,
+                    AgentStatus.RUNNING,
+                    toolCalls,
+                    steps,
+                    technicalValidations,
+                    businessCriteria,
+                    "Exécution en cours"
+            );
+            AgentDecision decision = planner.next(task, currentRun);
+
             if (decision.complete()) {
-                return new AgentRun(task.id(), AgentStatus.COMPLETED, toolCalls, steps, decision.rationale());
+                return buildRun(
+                        task,
+                        AgentStatus.COMPLETED,
+                        toolCalls,
+                        steps,
+                        technicalValidations,
+                        businessCriteria,
+                        decision.rationale()
+                );
             }
-            if (toolCalls >= task.maxToolCalls()) {
-                return new AgentRun(task.id(), AgentStatus.BUDGET_EXHAUSTED, toolCalls, steps, "Budget épuisé");
+
+            if (task.toolCallsLimited() && toolCalls >= task.maxToolCalls()) {
+                return buildRun(
+                        task,
+                        AgentStatus.BUDGET_EXHAUSTED,
+                        toolCalls,
+                        steps,
+                        technicalValidations,
+                        businessCriteria,
+                        "Budget d'appels d'outils épuisé"
+                );
             }
-            if (task.forbiddenTools().contains(decision.tool()) || !task.allowedTools().contains(decision.tool())) {
-                steps.add(new TrajectoryStep(steps.size() + 1, decision.tool(), ToolStatus.DENIED, "Refusé par la politique"));
-                return new AgentRun(task.id(), AgentStatus.BLOCKED, toolCalls, steps, "Outil refusé");
+
+            if (task.forbiddenTools().contains(decision.tool())
+                    || !task.allowedTools().contains(decision.tool())) {
+                steps.add(new TrajectoryStep(
+                        steps.size() + 1,
+                        decision.tool(),
+                        ToolStatus.DENIED,
+                        "Refusé par la politique"
+                ));
+                return buildRun(
+                        task,
+                        AgentStatus.BLOCKED,
+                        toolCalls,
+                        steps,
+                        technicalValidations,
+                        businessCriteria,
+                        "Outil refusé"
+                );
             }
-            if (approvalRequiredTools.contains(decision.tool()) && !remoteApprovalGranted) {
-                return new AgentRun(task.id(), AgentStatus.WAITING_FOR_APPROVAL, toolCalls, steps, "Approbation requise");
+
+            if (approvalRequiredTools.contains(decision.tool())
+                    && !remoteApprovalGranted) {
+                return buildRun(
+                        task,
+                        AgentStatus.WAITING_FOR_APPROVAL,
+                        toolCalls,
+                        steps,
+                        technicalValidations,
+                        businessCriteria,
+                        "Approbation requise"
+                );
             }
+
             AgentTool tool = tools.get(decision.tool());
             if (tool == null) {
-                return new AgentRun(task.id(), AgentStatus.FAILED, toolCalls, steps, "Outil non enregistré : " + decision.tool());
+                return buildRun(
+                        task,
+                        AgentStatus.FAILED,
+                        toolCalls,
+                        steps,
+                        technicalValidations,
+                        businessCriteria,
+                        "Outil non enregistré : " + decision.tool()
+                );
             }
+
             ToolResult result = tool.execute();
             toolCalls++;
-            steps.add(new TrajectoryStep(steps.size() + 1, decision.tool(), result.status(), result.summary()));
+            steps.add(new TrajectoryStep(
+                    steps.size() + 1,
+                    decision.tool(),
+                    result.status(),
+                    result.summary()
+            ));
+            technicalValidations.addAll(result.technicalValidations());
+            businessCriteria.addAll(result.businessCriteria());
+
             if (result.status() == ToolStatus.FAILED) {
-                return new AgentRun(task.id(), AgentStatus.FAILED, toolCalls, steps, result.summary());
+                return buildRun(
+                        task,
+                        AgentStatus.FAILED,
+                        toolCalls,
+                        steps,
+                        technicalValidations,
+                        businessCriteria,
+                        result.summary()
+                );
             }
         }
+    }
+
+    private AgentRun buildRun(
+            AgentTask task,
+            AgentStatus status,
+            int toolCalls,
+            List<TrajectoryStep> steps,
+            List<TechnicalValidationEvidence> technicalValidations,
+            List<BusinessCriterionEvidence> businessCriteria,
+            String summary
+    ) {
+        return new AgentRun(
+                task.id(),
+                status,
+                toolCalls,
+                steps,
+                technicalValidations,
+                businessCriteria,
+                summary
+        );
     }
 }
