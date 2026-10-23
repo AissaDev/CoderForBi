@@ -1,6 +1,7 @@
 package com.devai.agent.planner;
 
 import com.devai.agent.TrajectoryStep;
+import com.devai.agent.budget.LanguageModelExecutionProfile;
 
 import java.util.List;
 import java.util.Set;
@@ -12,9 +13,13 @@ import java.util.Set;
  * @param request demande utilisateur
  * @param allowedTools outils autorisés
  * @param forbiddenTools outils interdits
- * @param maximumToolCalls budget maximal
- * @param executedToolCalls budget déjà consommé
- * @param remainingToolCalls budget restant
+ * @param executionProfile profil local, externe ou personnalisé
+ * @param llmCallsLimited indique si les appels LLM sont limités
+ * @param toolCallsLimited indique si les appels d'outils sont limités
+ * @param maximumToolCalls limite effective, ou null
+ * @param executedToolCalls appels déjà consommés
+ * @param remainingToolCalls appels restants, ou null en mode non limité
+ * @param loopProtectionEnabled indique si la détection de boucle reste active
  * @param steps trajectoire courante
  */
 public record AgentPlanningContext(
@@ -22,9 +27,13 @@ public record AgentPlanningContext(
         String request,
         Set<String> allowedTools,
         Set<String> forbiddenTools,
-        int maximumToolCalls,
+        LanguageModelExecutionProfile executionProfile,
+        boolean llmCallsLimited,
+        boolean toolCallsLimited,
+        Integer maximumToolCalls,
         int executedToolCalls,
-        int remainingToolCalls,
+        Integer remainingToolCalls,
+        boolean loopProtectionEnabled,
         List<TrajectoryStep> steps
 ) {
     /**

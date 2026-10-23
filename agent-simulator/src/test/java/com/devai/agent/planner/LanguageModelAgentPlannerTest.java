@@ -4,6 +4,7 @@ import com.devai.agent.AgentDecision;
 import com.devai.agent.AgentRun;
 import com.devai.agent.AgentStatus;
 import com.devai.agent.AgentTask;
+import com.devai.agent.budget.ExecutionBudgetPolicy;
 import com.devai.llm.LanguageModelCapabilities;
 import com.devai.llm.LanguageModelClient;
 import com.devai.llm.LanguageModelRequest;
@@ -91,7 +92,8 @@ class LanguageModelAgentPlannerTest {
                 forbiddenClient,
                 new AgentPlanningContextFactory(),
                 new AgentDecisionParser(mapper),
-                mapper
+                mapper,
+                ExecutionBudgetPolicy.externalStrict()
         );
         AgentTask task = new AgentTask(
                 "TASK-2",

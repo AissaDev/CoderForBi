@@ -51,7 +51,9 @@ public final class AgentDecisionParser {
             String rationale,
             AgentPlanningContext context
     ) {
-        if (context.remainingToolCalls() <= 0) {
+        if (context.toolCallsLimited()
+                && context.remainingToolCalls() != null
+                && context.remainingToolCalls() <= 0) {
             throw new IllegalArgumentException("Le budget d'appels d'outils est épuisé");
         }
         String tool = requiredText(root, "tool");

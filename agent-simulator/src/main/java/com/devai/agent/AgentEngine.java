@@ -74,7 +74,7 @@ public final class AgentEngine {
                         decision.rationale()
                 );
             }
-            if (toolCalls >= task.maxToolCalls()) {
+            if (task.toolCallsLimited() && toolCalls >= task.maxToolCalls()) {
                 return new AgentRun(
                         task.id(),
                         AgentStatus.BUDGET_EXHAUSTED,

@@ -1,6 +1,7 @@
 package com.devai.agent.planner;
 
 import com.devai.agent.AgentDecision;
+import com.devai.agent.budget.LanguageModelExecutionProfile;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 
@@ -82,9 +83,13 @@ class AgentDecisionParserTest {
                 "Analyser la demande",
                 Set.of("knowledge.search"),
                 Set.of("git.push"),
+                LanguageModelExecutionProfile.EXTERNAL_STRICT,
+                true,
+                true,
                 2,
                 2 - remainingCalls,
                 remainingCalls,
+                true,
                 List.of()
         );
     }
