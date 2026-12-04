@@ -2,30 +2,25 @@
 
 > L'agent de développement autonome qui comprend votre métier.
 
-CoderForBI est un agent de développement local-first et supervisé conçu pour analyser, coder, tester et préparer la livraison de modifications logicielles en s'appuyant sur la connaissance métier et technique réelle du projet.
-
-## Différenciation
-
-- LLM local via Ollama sans compte ni crédit ;
-- fournisseurs de modèles interchangeables ;
-- orchestration agentique contrôlée ;
-- base de connaissances gouvernée et versionnée ;
-- RAG métier, technique et fondé sur des preuves ;
-- validation par build, tests unitaires, intégration et TNR ;
-- approbation des actions sensibles ;
-- traçabilité des sources, décisions et résultats.
-
-## Principe fondamental
-
-> La connaissance métier et l'attendu fonctionnel pilotent le code. Le code existant ne constitue pas, à lui seul, la preuve de l'attendu.
+CoderForBI analyse, code, teste et prépare la livraison de modifications logicielles en utilisant la connaissance métier et technique gouvernée du projet.
 
 ## Modules actuels
 
 ```text
 agent-simulator          moteur agentique, benchmark et planificateur Ollama
 knowledge-base           référentiel documentaire gouverné
+knowledge-ingestion      parsing structurel des sources de connaissance
 tools/dataset-validator  validation du dataset agentique
 ```
+
+## Principes
+
+- fonction principale : coder, modifier, tester et livrer ;
+- LLM local via Ollama sans compte ni crédit ;
+- orchestration agentique contrôlée ;
+- référentiel documentaire comme source de vérité ;
+- index RAG futurs reconstruisibles ;
+- preuves, provenance et approbations pour les actions sensibles.
 
 ## Builds
 
@@ -33,4 +28,5 @@ tools/dataset-validator  validation du dataset agentique
 ./mvnw -f tools/dataset-validator/pom.xml clean verify
 ./mvnw -f agent-simulator/pom.xml clean verify
 ./mvnw -f knowledge-base/pom.xml clean verify
+./mvnw -f knowledge-ingestion/pom.xml clean verify
 ```
