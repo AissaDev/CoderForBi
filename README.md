@@ -2,25 +2,21 @@
 
 > L'agent de développement autonome qui comprend votre métier.
 
-CoderForBI analyse, code, teste et prépare la livraison de modifications logicielles en utilisant la connaissance métier et technique gouvernée du projet.
+CoderForBI analyse, code, teste et prépare la livraison de modifications logicielles en utilisant une connaissance métier et technique gouvernée.
 
 ## Modules actuels
 
 ```text
-agent-simulator          moteur agentique, benchmark et planificateur Ollama
-knowledge-base           référentiel documentaire gouverné
-knowledge-ingestion      parsing structurel des sources de connaissance
+agent-simulator          moteur agentique et planificateur Ollama
+knowledge-base           source de vérité documentaire
+knowledge-ingestion      parsing structurel des sources
+knowledge-projection     projections lexicales, vectorielles et symboliques
 tools/dataset-validator  validation du dataset agentique
 ```
 
-## Principes
+## Règle fondamentale
 
-- fonction principale : coder, modifier, tester et livrer ;
-- LLM local via Ollama sans compte ni crédit ;
-- orchestration agentique contrôlée ;
-- référentiel documentaire comme source de vérité ;
-- index RAG futurs reconstruisibles ;
-- preuves, provenance et approbations pour les actions sensibles.
+Le référentiel documentaire reste la source de vérité. Toutes les projections de recherche sont supprimables et reconstruisibles.
 
 ## Builds
 
@@ -29,4 +25,5 @@ tools/dataset-validator  validation du dataset agentique
 ./mvnw -f agent-simulator/pom.xml clean verify
 ./mvnw -f knowledge-base/pom.xml clean verify
 ./mvnw -f knowledge-ingestion/pom.xml clean verify
+./mvnw -f knowledge-projection/pom.xml clean verify
 ```

@@ -1,0 +1,42 @@
+# Inventaire DEVAI-011
+
+| Fichier | SHA-256 |
+|---|---|
+| `.github/workflows/ci.yml` | `ee4c4db89d6e514ea3959a563a2fb2eb321e0a46170766d3363dce9b65516fa7` |
+| `README-DEVAI-011.md` | `92b56d46a6b73b0493a0f41068a643968d946bf2701c28d6b477cc26901dbe4f` |
+| `README.md` | `c0af61c814f9be091caa1c2b5e00f67bda5ba0f8ad9aadf4b17579b4809d4425` |
+| `knowledge-projection/pom.xml` | `7cc55f61d9d98b1ea306191701c679dd81f4b6706730cbc56d545b2092d3a90d` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/domain/ProjectionFilters.java` | `2c9a7889843b05c3ebf5724413be5b798e33cd4a0d387de344a28dc0e01397c6` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/domain/ProjectionSourceDocument.java` | `9191f38086b524ca47f41f8193c02ab8d468dfabe70d4dbafce733840ec456a2` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/domain/ProjectionSourceSection.java` | `4be2677dac54a565aed1b81aa9e23f85e420467e8279a1b02548fd8860a35285` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/lexical/LexicalProjection.java` | `c3ae48878dcbff2345111501c4482b32ed485d5d2fa6dcef446c6ea7009a98ae` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/lexical/LexicalProjectionRepository.java` | `aa44f9249a4013a496f47bd713096b67648ac68b7360991966d8c9814f9c75fc` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/lexical/LexicalProjectionService.java` | `ff647c84c63784d0f2baec324f24fd2e2bf8b2eb3ebe761c5de117c581464c77` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/lexical/LexicalSearchResult.java` | `187a4043ca7140bac7f8a3f2aa2d2ae2c972438e2a1dd7fb7cb0ba1b37f776aa` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/lexical/impl/DefaultLexicalProjectionServiceImpl.java` | `7a7781edac409c818b14e707e530ad9f4a23d6b32bfefe9bd557485d241e5a48` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/lexical/impl/InMemoryLexicalProjectionRepositoryImpl.java` | `8151cbf77e59064fc7a921827e5d1af06dbdab6ddf6060a99df159db078370c7` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/service/KnowledgeProjectionService.java` | `369ccda5c44e8803ca3a078f6071dc0a3cae1b74b087d11fd911e919b63a2612` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/service/ProjectionSummary.java` | `e57e3301a621c41ffd1b28ea81373ee174696c9525221e781845f9f4ea0faa9e` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/service/impl/KnowledgeProjectionServiceImpl.java` | `8acb08fb3865fc724b8707691245fb8481096015893ef4a08d19debe321eba0a` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/symbolic/SymbolKind.java` | `96b88b1ff4ea87289dfd502bd2d65ea348942c13618cc0a9b0036ae69004e499` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/symbolic/SymbolProjection.java` | `769bfc48a10aeadb16d1de184f9f79a8a1ccd8a5d9c7de16d4d8b7b99810b071` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/symbolic/SymbolProjectionRepository.java` | `c1f44bd0331034c151f6bca1cf997bae940958ecfecdf8ac6acbfcead88433fc` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/symbolic/SymbolRelation.java` | `e856aee7f97367d044f0f4a85729edecc0a780062428b73f1b19b920e724d0dc` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/symbolic/SymbolRelationType.java` | `b0987377e3a390729fd78d97de447fbf57f23b8a36957f0ad27b6df9f4f8bbb4` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/symbolic/SymbolicProjectionResult.java` | `02c3ede07e0c48dfcabadc9d8dc2b9b0962c7ffd23b286acc857a8793b6872ab` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/symbolic/SymbolicProjectionService.java` | `31d128444a3dab638beac6a80182ac328f5b32e84891504d3010f433774f4508` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/symbolic/impl/DefaultSymbolicProjectionServiceImpl.java` | `0d0efe4080dc0c6814ad6c2d48e98a33e37adcfd6e63f1eec8e2ddcfb19f9d15` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/symbolic/impl/InMemorySymbolProjectionRepositoryImpl.java` | `80c57af904cbc8ecc70bf9da68c1807c24cf9a1c83905ec5e097f506cc0d45e2` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/vector/EmbeddingClient.java` | `cd652f875e257bd7c52d648ce24ed261a580788fd1da00d6366b8e899bc2d8e8` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/vector/VectorProjection.java` | `9911bf8d0d95591756423ab65e842a69f3ad2933f6a54c98bde9fe159cfb30ce` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/vector/VectorProjectionRepository.java` | `2dafba40f2fc5667b3a356b107eea8959eb7c769f99a9a14878ce2f1fb11a837` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/vector/VectorProjectionService.java` | `a5bd347f6a842c5d1119308d963887222fc2ffe93e985b8d1a998819e1303fcc` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/vector/VectorSearchResult.java` | `417ddb3d5590d2051f257c4d57fed6ed5279306264b44fee22f9b94304283dd7` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/vector/impl/DefaultVectorProjectionServiceImpl.java` | `efc232608b03a5390e7b28b75e9ccc2c92073d902f3ffaa11c494e138909716f` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/vector/impl/DeterministicEmbeddingClientImpl.java` | `0b2dbebeffeaa1c506c7317f68bc62dcdb790749bd6f39f165f9ca5088569736` |
+| `knowledge-projection/src/main/java/com/coderforbi/projection/vector/impl/InMemoryVectorProjectionRepositoryImpl.java` | `39379e0fef8d9740e4b5624d93ace002786b709198adc561359f6aedda6cf085` |
+| `knowledge-projection/src/test/java/com/coderforbi/projection/ProjectionFixtures.java` | `7d60b8799c0c9a7ea3d650a113a48eebcfa10addb6747f9f83767f75b13a14c1` |
+| `knowledge-projection/src/test/java/com/coderforbi/projection/lexical/LexicalProjectionTest.java` | `7bb263575598b3e8c4a71081d47982ed0771cf6e711736934458e68b31a97c57` |
+| `knowledge-projection/src/test/java/com/coderforbi/projection/service/KnowledgeProjectionServiceImplTest.java` | `359834607a17f53703e14d402d6dfad8b130be64cb3c3fbe7b10e8ad2e0c5aa7` |
+| `knowledge-projection/src/test/java/com/coderforbi/projection/symbolic/SymbolicProjectionTest.java` | `776a063a5c666c6ea59a0a11f03341e5a53a336d1ed10440b8d7ad22a5e8c81d` |
+| `knowledge-projection/src/test/java/com/coderforbi/projection/vector/VectorProjectionTest.java` | `3aaf4e97d1c4d4d239aaa5faf337fad176c4f3fd7342c9fecb74f18c47b7a8d8` |
