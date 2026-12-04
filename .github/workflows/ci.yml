@@ -33,6 +33,8 @@ jobs:
             pom: agent-simulator/pom.xml
           - name: Knowledge base
             pom: knowledge-base/pom.xml
+          - name: Knowledge ingestion
+            pom: knowledge-ingestion/pom.xml
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v7
