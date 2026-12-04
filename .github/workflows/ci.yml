@@ -35,6 +35,8 @@ jobs:
             pom: knowledge-base/pom.xml
           - name: Knowledge ingestion
             pom: knowledge-ingestion/pom.xml
+          - name: Knowledge projection
+            pom: knowledge-projection/pom.xml
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v7
