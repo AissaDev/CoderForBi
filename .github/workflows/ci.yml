@@ -23,7 +23,6 @@ jobs:
     name: ${{ matrix.module.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
     strategy:
       fail-fast: false
       matrix:
@@ -32,11 +31,11 @@ jobs:
             pom: tools/dataset-validator/pom.xml
           - name: Agent simulator
             pom: agent-simulator/pom.xml
-
+          - name: Knowledge base
+            pom: knowledge-base/pom.xml
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v7
-
       - name: Installer Java 21
         uses: actions/setup-java@v5
         with:
@@ -44,14 +43,11 @@ jobs:
           java-version: '21'
           cache: maven
           cache-dependency-path: ${{ matrix.module.pom }}
-
       - name: Autoriser le Maven Wrapper
         run: chmod +x mvnw
-
       - name: Afficher les versions
         run: |
           java -version
           ./mvnw -version
-
       - name: Compiler et exécuter les tests
         run: ./mvnw --batch-mode --no-transfer-progress -f "${{ matrix.module.pom }}" clean verify

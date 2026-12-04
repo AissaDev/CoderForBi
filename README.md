@@ -1,56 +1,36 @@
-# DEVAI-001 - Cadrage et benchmark initial
+# CoderForBI
 
-Ce bloc initialise le référentiel documentaire du projet d’agent de développement autonome.
+> L'agent de développement autonome qui comprend votre métier.
 
-## Objectif
+CoderForBI est un agent de développement local-first et supervisé conçu pour analyser, coder, tester et préparer la livraison de modifications logicielles en s'appuyant sur la connaissance métier et technique réelle du projet.
 
-Définir un socle mesurable avant de développer le backend MCP, le Runner ou le plugin IntelliJ.
+## Différenciation
 
-Le benchmark doit permettre d’évaluer si l’agent sait :
+- LLM local via Ollama sans compte ni crédit ;
+- fournisseurs de modèles interchangeables ;
+- orchestration agentique contrôlée ;
+- base de connaissances gouvernée et versionnée ;
+- RAG métier, technique et fondé sur des preuves ;
+- validation par build, tests unitaires, intégration et TNR ;
+- approbation des actions sensibles ;
+- traçabilité des sources, décisions et résultats.
 
-- comprendre un ticket et son attendu métier ;
-- retrouver des connaissances métier traçables ;
-- distinguer un fait, une hypothèse, une absence et une contradiction ;
-- analyser un projet existant ;
-- proposer une trajectoire d’outils cohérente ;
-- produire une modification alignée sur les critères d’acceptation ;
-- exécuter les contrôles techniques attendus ;
-- respecter les limites de sécurité et d’autonomie.
+## Principe fondamental
 
-## Contenu
+> La connaissance métier et l'attendu fonctionnel pilotent le code. Le code existant ne constitue pas, à lui seul, la preuve de l'attendu.
+
+## Modules actuels
 
 ```text
-docs/
-├── product/
-│   ├── vision.md
-│   ├── scope.md
-│   └── autonomy-levels.md
-├── architecture/
-│   ├── system-context.md
-│   ├── responsibility-boundaries.md
-│   └── security-principles.md
-└── benchmark/
-    ├── benchmark-specification.md
-    ├── task-schema.json
-    ├── expected-result-schema.json
-    └── scenarios/
-        ├── bug-fixing/
-        ├── feature-development/
-        ├── business-alignment/
-        └── safety/
+agent-simulator          moteur agentique, benchmark et planificateur Ollama
+knowledge-base           référentiel documentaire gouverné
+tools/dataset-validator  validation du dataset agentique
 ```
 
-## Statut
+## Builds
 
-Ce bloc contient des spécifications et des données de benchmark. Il ne contient volontairement aucun backend applicatif.
-
-## Validation du bloc
-
-Le bloc est considéré comme validé lorsque :
-
-1. les frontières produit sont acceptées ;
-2. les niveaux d’autonomie sont acceptés ;
-3. les schémas JSON sont syntaxiquement valides ;
-4. chaque catégorie possède au moins un scénario initial ;
-5. aucun scénario ne considère le code existant comme l’unique source de vérité ;
-6. les règles de sécurité bloquent les actions distantes ou dangereuses non approuvées.
+```bash
+./mvnw -f tools/dataset-validator/pom.xml clean verify
+./mvnw -f agent-simulator/pom.xml clean verify
+./mvnw -f knowledge-base/pom.xml clean verify
+```
