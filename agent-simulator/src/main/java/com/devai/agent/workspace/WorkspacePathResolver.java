@@ -48,7 +48,7 @@ public final class WorkspacePathResolver {
         if (untrustedPath == null || untrustedPath.isBlank()) {
             throw new IllegalArgumentException("Le chemin relatif est obligatoire");
         }
-        if (untrustedPath.indexOf('\\0') >= 0
+        if (untrustedPath.indexOf('\0') >= 0
                 || untrustedPath.startsWith("/")
                 || untrustedPath.startsWith("\\\\")
                 || untrustedPath.matches("^[A-Za-z]:.*")) {
