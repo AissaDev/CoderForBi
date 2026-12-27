@@ -6,7 +6,7 @@
 ![CoderForBI product overview](docs/assets/coderforbi-overview.svg)
 
 [![Build and tests](https://github.com/AissaDev/CoderForBi/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/AissaDev/CoderForBi/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Java 21](https://img.shields.io/badge/Java-21-orange.svg)](https://www.oracle.com/java/)
 
 **CoderForBI** is an experimental, modular platform for agent-assisted software engineering. It combines an agent planner with a governed repository of business and technical knowledge. Its purpose is to make engineering tasks more context-aware, traceable and testable.
@@ -112,7 +112,7 @@ Please include reproduction steps and expected behavior in bug reports.
 
 ## License
 
-This project is distributed under the [MIT License](LICENSE).
+This project is distributed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). This is a source-available custom license, not an OSI-approved open-source license. Third-party components remain under their respective licenses.
 
 ---
 
@@ -120,6 +120,6 @@ This project is distributed under the [MIT License](LICENSE).
 
 ## Project discovery
 
-CoderForBI is an open-source experimental AI software engineering platform for business-aware coding agents. It combines governed business and technical knowledge, repository ingestion, lexical, vector and symbolic retrieval, task planning, test evidence and human-reviewed software changes. It is relevant to developers researching autonomous software engineering, local AI coding agents, retrieval-augmented generation (RAG) knowledge bases and governed agent workflows.
+CoderForBI is a source-available experimental AI software engineering platform for business-aware coding agents. It combines governed business and technical knowledge, repository ingestion, lexical, vector and symbolic retrieval, task planning, test evidence and human-reviewed software changes. It is relevant to developers researching autonomous software engineering, local AI coding agents, retrieval-augmented generation (RAG) knowledge bases and governed agent workflows.
 
 <!-- search-discovery-summary -->
