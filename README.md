@@ -117,3 +117,9 @@ This project is distributed under the [MIT License](LICENSE).
 ---
 
 **Status:** experimental, evolving in public. APIs, module boundaries and behavior may change between commits.
+
+## Project discovery
+
+CoderForBI is an open-source experimental AI software engineering platform for business-aware coding agents. It combines governed business and technical knowledge, repository ingestion, lexical, vector and symbolic retrieval, task planning, test evidence and human-reviewed software changes. It is relevant to developers researching autonomous software engineering, local AI coding agents, retrieval-augmented generation (RAG) knowledge bases and governed agent workflows.
+
+<!-- search-discovery-summary -->
